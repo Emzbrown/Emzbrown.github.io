@@ -218,10 +218,25 @@ footer a:hover{color:var(--ac)}
           <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
           <button type="button" role="tab" aria-selected="false" data-filter="fullstack">Full-Stack</button>
           <button type="button" role="tab" aria-selected="false" data-filter="python">Python</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="ai">AI</button>
         </div>
       </div>
 
       <div class="grid2">
+        <article class="card" data-category="fullstack python ai">
+          <div>
+            <p class="kicker">AI • Desktop &amp; Voice</p>
+            <p class="sub">Electron Glass UI + Python Sidecar</p>
+            <h3>Emmanuel Assistant</h3>
+            <p class="d">Voice-activated, screen-aware AI assistant for Windows featuring a Liquid Glass Electron UI and a modular Python 3.12 sidecar powered by Anthropic Claude and Google Gemini. Supports wake phrases, streaming responses, on-demand memory-only vision, Windows Credential Manager security, and safety confirmations.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Electron</span><span class="chip">WebGL</span><span class="chip">Claude &amp; Gemini APIs</span></div>
+          </div>
+          <div class="foot">
+            <button type="button" class="btn sm primary open-modal" data-project="emmanuel">Case Study</button>
+            <a class="btn sm" href="https://github.com/Emzbrown/Emmanuel-Assistant" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
         <article class="card" data-category="fullstack python">
           <div>
             <p class="kicker">Full-Stack • Backend Auth</p>
@@ -380,6 +395,20 @@ footer a:hover{color:var(--ac)}
   const EMAIL = 'ChinasaEmmanuel2009@gmail.com';
 
   const studies = {
+    emmanuel: {
+      category: 'AI Desktop Assistant • Voice & Vision',
+      title: 'Emmanuel Assistant',
+      repo: 'https://github.com/Emzbrown/Emmanuel-Assistant',
+      tags: ['Python 3.12', 'Electron', 'WebGL', 'WebSockets', 'Claude / Gemini APIs'],
+      problem: 'Desktop AI tools often break focus inside browser tabs, handle API keys carelessly, or lack screen awareness and safeguards for destructive local actions.',
+      solution: 'Engineered a two-process Windows assistant pairing a frameless, always-on-top Liquid Glass Electron UI (with WebGL shader effects and 3 rendering tiers) with a modular Python 3.12 sidecar communicating over an authenticated 127.0.0.1 WebSocket.',
+      highlights: [
+        '3-tier Liquid Glass orb UI excluded from screen captures, with click-through chrome, morphing streaming panel, system tray, and Ctrl+Alt+Space wake hotkey.',
+        'Multi-provider streaming LLM client supporting Anthropic Claude and Google Gemini with sentence-level TTS start, barge-in interruption, and short-term text memory.',
+        'Wake-phrase detection ("Hello Emmanuel", "Hey Emmanuel"), en-NG primary STT with en-US fallback, and Windows SAPI voice synthesis.',
+        'Memory-only on-demand screen capture with privacy app block lists, Windows Credential Manager key storage, secret-redacted logs, and safety confirmations.'
+      ]
+    },
     django: {
       category: 'Full-Stack Web Application • Backend Security',
       title: 'Full-Stack Django Blog Platform',
@@ -459,7 +488,7 @@ footer a:hover{color:var(--ac)}
     $('mTitle').textContent = d.title;
     $('mProblem').textContent = d.problem;
     $('mSolution').textContent = d.solution;
-    $('mRepo').href = REPO;
+    $('mRepo').href = d.repo || REPO;
     $('mTags').replaceChildren(...d.tags.map((t) => {
       const s = document.createElement('span'); s.className = 'chip'; s.textContent = t; return s;
     }));
@@ -527,6 +556,7 @@ footer a:hover{color:var(--ac)}
         '<b>Frameworks &amp; Libraries:</b> Django, Bootstrap, React, PWA / Service Workers',
         '<b>Tools &amp; Fundamentals:</b> Git &amp; GitHub, VS Code, Data Structures &amp; Algorithms, SMTP &amp; Auth'])) +
       sec('Selected Projects', li([
+        '<b>Emmanuel Assistant</b> (Python 3.12, Electron, WebGL, Claude &amp; Gemini APIs) — Voice-activated, screen-aware Windows AI assistant with a Liquid Glass UI, authenticated localhost WebSocket sidecar, memory-only vision, and Credential Manager security.',
         '<b>Full-Stack Django Blog Platform</b> (Python, Django, PostgreSQL/SQLite, Bootstrap) — Custom user authentication, profile management, SMTP password reset, and pagination.',
         '<b>Balanced Plate PWA</b> (JavaScript, PWA, Service Workers, HTML5/CSS3) — Offline-first nutrition tracking and meal planning Progressive Web App.',
         '<b>CodeAlpha Python Automation &amp; Portfolio Tracker</b> (Python, CLI, File I/O, APIs) — CLI stock portfolio tracker, automated file organizer, and rule-based chatbot.'])) +
